@@ -20,49 +20,59 @@ v2 has been released! v1 is no longer actively supported, but you can find the d
 ```javascript
 import ics from 'ics'
 
-const event = {
-  start: [2018, 5, 30, 6, 30],
-  duration: [{ hours: 6, minutes: 30 }],
+const attributes = {
+  start: [2018, 5, 30, 6, 50],
+  duration: { hours: 6, minutes: 30 },
   title: 'Bolder Boulder',
   description: 'Annual 10-kilometer run in Boulder, Colorado',
   location: 'Folsom Field, University of Colorado (finish line)',
   url: 'http://www.bolderboulder.com/',
-  geo: { lat: 40.0095, lon: 105.2669 },
-  categories: ['10k races', 'Memorial Day Weekend', 'Boulder CO'],
   status: 'CONFIRMED',
-  organizer: [{ name: 'Admin', email: 'Race@BolderBOULDER.com' }],
+  geo: { lat: 40.0095, lon: 105.2669 },
   attendees: [
     { name: 'Adam Gibbons', email: 'adam@example.com' },
     { name: 'Brittany Seaton', email: 'brittany@example2.org' }
-  ]
+  ],
+  categories: ['10k races', 'Memorial Day Weekend', 'Boulder CO'],
+  alarms: [{
+    action: 'display',
+    trigger: [2018, 5, 29, 20, 0],
+    description: 'Reminder'
+  }]
 }
 
-ics.createEvent(event, (error, value) => {
+ics.createEvent(attributes, (error, value) => {
   if (err) {
     console.log(err)
   }
 
   console.log(value)
+
   //  BEGIN:VCALENDAR
   //  VERSION:2.0
   //  CALSCALE:GREGORIAN
   //  PRODID:adamgibbons/ics
   //  BEGIN:VEVENT
-  //  UID:4c897030-a1a9-11e7-8f07-f32dee16cf9b
+  //  UID:74c63d40-a784-11e7-a9ec-bd33b9a01c41
   //  SUMMARY:Bolder Boulder
-  //  DTSTAMP:20170925T102300Z
-  //  DTSTART:20180530T123000Z
+  //  DTSTAMP:20171002T211400Z
+  //  DTSTART:20180530T125000Z
   //  DESCRIPTION:Annual 10-kilometer run in Boulder, Colorado
   //  URL:http://www.bolderboulder.com/
+  //  GEO:40.0095;105.2669
   //  LOCATION:Folsom Field, University of Colorado (finish line)
   //  STATUS:CONFIRMED
   //  CATEGORIES:10k races,Memorial Day Weekend,Boulder CO
   //  ATTENDEE;CN=Adam Gibbons:mailto:adam@example.com
   //  ATTENDEE;CN=Brittany Seaton:mailto:brittany@example2.org
-  //  DURATION:PT1H
+  //  BEGIN:VALARM
+  //  ACTION:display
+  //  DESCRIPTION:Reminder
+  //  TRIGGER;VALUE=DATE-TIME:20180530T020000Z
+  //  END:VALARM
+  //  DURATION:PT6H30M
   //  END:VEVENT
   //  END:VCALENDAR
-
 })
 ```
 
