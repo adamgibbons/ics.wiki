@@ -1,11 +1,13 @@
 ics
 ==================
 
-The [iCalendar](http://tools.ietf.org/html/rfc5545) generator
+The [iCalendar](http://tools.ietf.org/html/rfc5545) generator.
 
 [![npm version](https://badge.fury.io/js/ics.svg)](http://badge.fury.io/js/ics)
 [![Code Climate](https://codeclimate.com/github/adamgibbons/ics/badges/gpa.svg)](https://codeclimate.com/github/adamgibbons/ics)
 [![TravisCI build status](https://travis-ci.org/adamgibbons/ics.svg?branch=master)](https://travis-ci.org/adamgibbons/ics.svg?branch=master)
+
+v2 has been released! v1 is no longer actively supported, but you can find the documentation [here](https://github.com/adamgibbons/ics/wiki/v1-documentation).
 
 ## Install
 
@@ -64,7 +66,7 @@ ics.createEvent(event, (error, value) => {
 })
 ```
 
-Write an iCalendar file:
+2. Write an iCalendar file:
 ```javascript
 import { writeFileSync } from 'fs'
 import ics from 'ics'
