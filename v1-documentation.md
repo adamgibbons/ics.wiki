@@ -1,7 +1,7 @@
-ics - V1 documentation
+ics - v1 documentation
 ==================
 
-Note: V1 of this library is no longer actively supported.
+Note: v1 of this library is no longer actively supported.
 Users are encouraged to update to V2.
 
 ## Example Usage
