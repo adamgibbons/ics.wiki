@@ -14,7 +14,7 @@ const events = [
     title: 'First event',
     start: [2018, 5, 30, 6, 30],
     duration: { hours: 1 },
-    uid: uuidv4()
+    uid: uuidv4() // generate a unique ID
   },
   {
     title: 'Second event',
