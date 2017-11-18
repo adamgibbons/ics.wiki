@@ -1,3 +1,8 @@
+To create multiple events, create an array of events and map over it.
+Note - currently, the ICS does _not_ generate unique IDs when used in this manner,
+so make UUIDs are already assigned to your events before they're passed to ICS.
+
+Example:
 ```
 const ics = require('ics')
 const fs = require('fs')
