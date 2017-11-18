@@ -3,7 +3,7 @@ To generate multiple events, first create array of events, then map over it with
 **Note** - currently, ICS does _not_ generate unique IDs when used in this manner,
 so make sure that you assign UUIDs to your events *before* they're passed to ICS (see example).
 
-Example:
+In this example, two events are written to an `events` directory:
 ```javascript
 const ics = require('ics')
 const fs = require('fs')
