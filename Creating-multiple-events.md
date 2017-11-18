@@ -1,7 +1,7 @@
 To generate multiple events, first create array of events, then map over it with `ics.createEvent`.
 
 **Note** - currently, ICS does _not_ generate unique IDs when used in this manner,
-so make UUIDs are already assigned to your events before they're passed to ICS.
+so make sure that you assign UUIDs to your events *before* they're passed to ICS (see example).
 
 Example:
 ```javascript
